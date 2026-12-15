@@ -4,16 +4,17 @@ public class HouseRunner
     {
         
         //create 3 house objects (one with default values)
-
+        House L_N = new House();
+        House house1 = new House("1 Worlds Fair Park Dr, Knoxville, TN 37902", true, 60, 14);
+        House house2 = new House("999 Worlds Fair Park Dr, Knoxville, TN 37902", true, 3, 999999);
         //compare two houses to each other and print the result
-
+        System.out.println("Houses 1 and 2 are equal to each other? "+house1.equals(house2));
         //print one of the houses' instance variables
-
+        System.out.println(L_N.getAddress());
         //change an instance variable for one of the houses
-
+        house2.setSale(false);
         //print one of the houses' descriptions
-
-
+        System.out.println(house2);
     }
 }
 

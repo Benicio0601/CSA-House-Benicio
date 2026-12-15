@@ -53,8 +53,8 @@ public class House
     }
     //create a toString method
     public String toString() {
-        if (forSale) return "The house at address "+address+" has "+bedrooms+" bedrooms and has a footage of "+squareFootage+", and is for sale.";
-        return "The house at address "+address+" has "+bedrooms+" bedrooms and has a footage of "+squareFootage+", and isn't for sale.";
+        if (forSale) return "The house at address "+address+" has "+bedrooms+" bedroom(s) and has a footage of "+squareFootage+" ft squared, and is for sale.";
+        return "The house at address "+address+" has "+bedrooms+" bedroom(s) and has a footage of "+squareFootage+" ft squared, and isn't for sale.";
     }
     //create a .equals method
     public boolean equals(House cHouse) {
@@ -67,6 +67,17 @@ public class House
     * number of possible showings during that time frame.
     */
     public int printShowingSchedule(int startHour, int endHour, int showingMinutes) {
-        return ((endHour-startHour)*60)/showingMinutes;
+        if (endHour<startHour) endHour+=12;
+        int showings = ((endHour-startHour)*60)/showingMinutes;
+        for(int i = 1; i <= showings; i++) {
+            int startMin = ((i-1)*showingMinutes)+startHour*60;
+            String startText = startMin/60 + ":", endText = (startMin+showingMinutes)/60 + ":";
+            if(startMin%60<10) startText += 0;
+            if((startMin+showingMinutes)%60<10) endText += 0;
+            startText += startMin%60;
+            endText   += (startMin+showingMinutes)%60;
+            System.out.println("Showing #"+i+" from "+startText+" to "+endText+".");
+        }
+        return showings;
     }
 }
